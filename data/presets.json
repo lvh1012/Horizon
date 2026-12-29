@@ -145,6 +145,13 @@
           "description_zh": "Goon's Solo Playbook — Zuey (Duy Nguyen) 的越南语博客：AI 智能体与产品开发",
           "tags": ["ai", "llm", "vietnamese"],
           "config": { "name": "Goon's Solo Playbook (Zuey)", "url": "https://goonnguyen.substack.com/feed", "category": "ai-tools", "profile": "tech-blog" }
+        },
+        {
+          "type": "rss",
+          "description": "Thieu Nguyen — AI coding agents, software architecture and system design, in Vietnamese",
+          "description_zh": "Thieu Nguyen 的越南语博客：AI 编程智能体、软件架构与系统设计",
+          "tags": ["ai", "architecture", "vietnamese"],
+          "config": { "name": "Thieu Nguyen", "url": "https://thieunv.substack.com/feed", "category": "software-engineering", "profile": "tech-blog" }
         }
       ]
     },

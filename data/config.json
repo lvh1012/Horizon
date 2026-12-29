@@ -5,7 +5,7 @@
     "languages": [
       "vi"
     ],
-    "analysis_concurrency": 3,
+    "analysis_concurrency": 4,
     "enrichment_concurrency": 2
   },
   "processing": {
@@ -141,6 +141,12 @@
         "name": "Goon's Solo Playbook (Zuey)",
         "url": "https://goonnguyen.substack.com/feed",
         "category": "ai-tools",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Thieu Nguyen",
+        "url": "https://thieunv.substack.com/feed",
+        "category": "software-engineering",
         "profile": "tech-blog"
       },
       {
