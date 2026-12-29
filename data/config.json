@@ -1,0 +1,266 @@
+{
+  "ai": {
+    "provider": "claude-code",
+    "model": "claude-sonnet-5-6",
+    "languages": [
+      "vi"
+    ],
+    "analysis_concurrency": 3,
+    "enrichment_concurrency": 2
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "tech-news",
+    "profile_settings": {
+      "tech-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 5.0,
+        "topic_dedup": false
+      }
+    }
+  },
+  "sources": {
+    "rss": [
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Claude Blog",
+        "url": "https://claude.com/blog/rss.xml",
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google DeepMind",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "claude.dev Blog",
+        "url": "https://claude.dev/rss.xml",
+        "category": "ai-tools",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": ".NET Blog",
+        "url": "https://devblogs.microsoft.com/dotnet/feed/",
+        "category": "dotnet",
+        "profile": [
+          "tech-news",
+          "tech-blog"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Martin Fowler",
+        "url": "https://martinfowler.com/feed.atom",
+        "category": "software-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "The Pragmatic Engineer",
+        "url": "https://newsletter.pragmaticengineer.com/feed",
+        "category": "software-engineering",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Vercel Blog",
+        "url": "https://vercel.com/atom",
+        "category": "web-development",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "PostgresAI Blog",
+        "url": "https://postgres.ai/blog/rss.xml",
+        "category": "databases",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "AlphaSignal",
+        "url": "https://alphasignal.ai/feed.xml",
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "AI Engineer (YouTube)",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA",
+        "category": "ai-tools",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Gemini Blog",
+        "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google Research",
+        "url": "https://research.google/blog/rss/",
+        "category": "ai-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "OpenAI Developers",
+        "url": "https://developers.openai.com/rss.xml",
+        "category": "ai-tools",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "A Realistic Dreamer",
+        "url": "https://arealisticdreamer.com/rss.xml",
+        "category": "ai-tools",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Goon's Solo Playbook (Zuey)",
+        "url": "https://goonnguyen.substack.com/feed",
+        "category": "ai-tools",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "200Lab Blog",
+        "url": "https://200lab.io/rss.xml",
+        "category": "web-development",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Cloudflare Developers",
+        "url": "https://blog.cloudflare.com/tag/developers/rss/",
+        "category": "web-development",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Figma Blog",
+        "url": "https://www.figma.com/blog/feed/atom.xml",
+        "category": "web-development",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Milan Jovanović",
+        "url": "https://milanjovanovic.tech/rss/feed.xml",
+        "category": "dotnet",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Andrew Lock",
+        "url": "https://andrewlock.net/rss.xml",
+        "category": "dotnet",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Anton DevTips",
+        "url": "https://antondevtips.com/rss",
+        "category": "dotnet",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Netflix TechBlog",
+        "url": "https://netflixtechblog.com/feed",
+        "category": "software-engineering",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Shopify Engineering",
+        "url": "https://shopify.engineering/blog.atom",
+        "category": "software-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Spotify Engineering",
+        "url": "https://engineering.atspotify.com/feed",
+        "category": "software-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Slack Engineering",
+        "url": "https://slack.engineering/feed/",
+        "category": "software-engineering",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Thoughtworks Insights",
+        "url": "https://www.thoughtworks.com/rss/insights.xml",
+        "category": "software-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Warp Blog",
+        "url": "https://www.warp.dev/blog/feed.xml",
+        "category": "software-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Reddit Inc",
+        "url": "https://redditinc.com/news/rss.xml",
+        "category": "tech-news",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Tuituhoc",
+        "url": "https://tuituhoc.com/feed/",
+        "category": "software-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      }
+    ],
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 30,
+      "min_score": 100,
+      "profile": "tech-news"
+    },
+    "reddit": {
+      "enabled": false,
+      "subreddits": [
+        {
+          "subreddit": "dotnet",
+          "sort": "hot",
+          "fetch_limit": 15,
+          "min_score": 50,
+          "profile": [
+            "tech-news",
+            "tech-blog"
+          ]
+        }
+      ],
+      "fetch_comments": 5
+    }
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 20,
+    "profile_order": [
+      "tech-news",
+      "tech-blog"
+    ]
+  }
+}
