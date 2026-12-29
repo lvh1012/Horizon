@@ -17,16 +17,32 @@ GROUNDING_RULES = f"""- Treat the source item as the primary account of what hap
 - History search results are earlier Horizon summaries, not independent verification. Their dates are digest dates. Use them only for a concrete predecessor, follow-up, or relevant change; sharing a company or broad topic is insufficient. Cite every historical claim to its supplied result ID. Discard all candidates when none helps explain the current item."""
 
 
+# Naming the language alone yields translated-from-English prose with coined terms.
+VIETNAMESE_STYLE = """
+
+Style for Vietnamese, applied to titles and block content:
+- Write the way a Vietnamese writer in the item's field tells a colleague the news: short, direct sentences in everyday wording, not a sentence-by-sentence translation from English.
+- Keep technical terms in English (for example cryptography, attack surface, backport, distro, exploit, registry, maintainer). Never coin literal translations such as "mật mã cổ điển" or "bề mặt tấn công". Write all other words in Vietnamese, including those with a common, unambiguous equivalent (for example mã nguồn, lỗ hổng, bản vá, kinh phí).
+- One idea per sentence, in active voice, saying who did what. Split long sentences instead of chaining clauses. Cut minor asides, never versions, numbers, conditions or limitations.
+- Attribute unverified claims to whoever made them (for example "theo comment trên Hacker News"). Never mention the material you were given or announce that a detail is missing; leave it out.
+- Use these block headings every time: background "Bối cảnh", impact "Tác động", community_discussion "Thảo luận", solution "Giải pháp", takeaway "Kết luận", evidence "Bằng chứng", why_now "Vì sao đáng chú ý", content_angle "Góc khai thác", what_it_means_for_simmers "Ảnh hưởng tới simmer".
+- Write block content as plain text, without Markdown links, URLs or backticks."""
+
+
 def artifact_language_suffix(language: str) -> str:
+    style = ""
     if language.lower() == "zh":
         target = "Simplified Chinese (language tag `zh`)"
     elif language.lower() == "ru":
         target = "Russian (language tag `ru`)"
     elif language.lower() == "ar":
         target = "Modern Standard Arabic (language tag `ar`)"
+    elif language.lower() == "vi":
+        target = "Vietnamese (language tag `vi`)"
+        style = VIETNAMESE_STYLE
     else:
         target = f"language `{language}`"
-    return f"\n\n# Target language\n\nWrite the complete artifact in {target}."
+    return f"\n\n# Target language\n\nWrite the complete artifact in {target}.{style}"
 
 
 def tool_planning_prompt(blocks: list[ProfileBlock]) -> str:

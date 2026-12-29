@@ -5,7 +5,8 @@
     "zh": "科学新闻",
     "ru": "Новости науки",
     "ar": "أخبار العلوم",
-    "fr": "Actualités scientifiques"
+    "fr": "Actualités scientifiques",
+    "vi": "Tin khoa học"
   },
   "match": "match.md",
   "analysis": "analysis.md",

@@ -73,3 +73,24 @@
       - title: نظام التقييم
         url: scoring
         note: "تحليل المحتوى بالذكاء الاصطناعي ومقياس التقييم من 0 إلى 10"
+- code: vi
+  name: Tiếng Việt
+  dir: ltr
+  switcher: Ngôn ngữ
+  feed: feed-vi.xml
+  home:
+    intro: "Chào mừng bạn đến với [Horizon](https://github.com/thysrael/Horizon), hệ thống dùng AI để tổng hợp thông tin."
+    docs: Tài liệu (chỉ có tiếng Anh)
+    digest: Bản tin hằng ngày
+    subscribe: Đăng ký bản tiếng Việt
+    empty: Chưa có bản tin nào
+    links:
+      - title: Hướng dẫn cấu hình
+        url: configuration
+        note: "AI provider, nguồn thông tin, bộ lọc và thay thế environment variable"
+      - title: Source scraper
+        url: scrapers
+        note: "Cách Horizon thu thập nội dung từ GitHub, Hacker News, RSS và Reddit"
+      - title: Hệ thống chấm điểm
+        url: scoring
+        note: "Phân tích nội dung bằng AI và thang điểm 0-10"

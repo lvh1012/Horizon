@@ -288,7 +288,7 @@ def test_arabic_summary_isolates_an_english_block():
     assert "**\u2066Context\u2069:** \u2066Not translated?\u2069" in result
 
 
-@pytest.mark.parametrize("language", ["en", "zh", "ru", "fr"])
+@pytest.mark.parametrize("language", ["en", "zh", "ru", "fr", "vi"])
 def test_left_to_right_digests_get_no_isolation_marks(language):
     item = _make_item(1)
     _with_background_block(item, language, "Context", "Body.")
@@ -298,7 +298,7 @@ def test_left_to_right_digests_get_no_isolation_marks(language):
     assert "\u2066" not in result and "\u2069" not in result
 
 
-@pytest.mark.parametrize("language", ["en", "zh", "ru", "fr"])
+@pytest.mark.parametrize("language", ["en", "zh", "ru", "fr", "vi"])
 def test_block_titles_keep_corner_brackets_outside_arabic(language):
     item = _make_item(1)
     _with_background_block(item, language, "Context", "Body.")
@@ -347,6 +347,14 @@ def test_french_empty_summary_is_localized():
 
     assert "10 éléments analysés, mais aucun n'a atteint le seuil d'importance." in result
     assert "Aucune évolution importante aujourd'hui." in result
+
+
+def test_vietnamese_empty_summary_is_localized():
+    result = _run_async(DailySummarizer().generate_summary([], "2026-04-25", 10, language="vi"))
+
+    assert result.startswith("# Bản tin Horizon hằng ngày - 2026-04-25")
+    assert "Đã phân tích 10 mục, nhưng không mục nào đạt ngưỡng quan trọng." in result
+    assert "Hôm nay không có diễn biến đáng chú ý." in result
 
 
 def test_russian_webhook_overview_and_item_are_localized():

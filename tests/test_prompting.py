@@ -54,6 +54,14 @@ def test_enrichment_prompts_name_arabic_as_the_target_language():
     )
 
 
+def test_enrichment_prompts_give_vietnamese_a_style_guide():
+    suffix = artifact_language_suffix("vi")
+
+    assert "Write the complete artifact in Vietnamese (language tag `vi`)." in suffix
+    assert "Keep technical terms in English" in suffix
+    assert "Keep technical terms in English" not in artifact_language_suffix("en")
+
+
 def test_enrichment_context_uses_profile_content_budget():
     profile = PROFILES.get("tech-blog")
     item = ContentItem(

@@ -227,6 +227,41 @@ LABELS = {
             "3. Vérifier que le modèle d'IA fonctionne correctement\n"
         ),
     },
+    "vi": {
+        "header": "Bản tin Horizon hằng ngày",
+        "source": "Nguồn",
+        "background": "Bối cảnh",
+        "discussion": "Thảo luận",
+        "references": "Tham khảo",
+        "tags": "Tags",
+        "tag_separator": ", ",
+        "block_title": "**「{title}」**",
+        "selected_items": "Đã chọn {selected} nội dung quan trọng từ {total} mục.",
+        "overview_selected": "Đã chọn {selected} mục quan trọng từ {total} mục thu thập được.",
+        "overview_details": "Chi tiết sẽ được gửi theo từng mục, bạn chỉ cần đọc chủ đề mình quan tâm.",
+        "card_digest_label": "Bản tin",
+        "card_read_text": "Đọc toàn bộ bản tin",
+        "item_position": "Mục {index}/{total}",
+        "published_at": "{dt:%d/%m/%Y %H:%M}",
+        "collapsible_empty": "Đã phân tích {total} mục, nhưng không mục nào đạt ngưỡng quan trọng.",
+        "collapsible_details": "Mở các panel bên dưới để đọc toàn bộ bản tin ngay trong Feishu/Lark.",
+        "title_daily": "Bản tin Horizon ngày {date}",
+        "title_overview": "Tổng quan Horizon ngày {date}",
+        "title_collapsible": "Bản tin Horizon dạng thu gọn ngày {date}",
+        "wechat_budget_footer": "Trả lời bot để gia hạn hạn mức tin trả lời trên WeChat.",
+        "wechat_test_message": "# Test Horizon WeChat\n\nĐây là tin nhắn test.",
+        "empty_analyzed": "Đã phân tích {total} mục, nhưng không mục nào đạt ngưỡng quan trọng.",
+        "empty_body": (
+            "Hôm nay không có diễn biến đáng chú ý. Nguyên nhân có thể là:\n"
+            "- Các nguồn bạn theo dõi ít tin mới\n"
+            "- Ngưỡng điểm AI đặt quá cao\n"
+            "- Cần mở rộng nguồn thông tin\n\n"
+            "Bạn có thể:\n"
+            "1. Hạ ngưỡng đã cấu hình của profile\n"
+            "2. Thêm các nguồn thông tin đa dạng hơn\n"
+            "3. Kiểm tra model AI có hoạt động đúng không\n"
+        ),
+    },
 }
 
 

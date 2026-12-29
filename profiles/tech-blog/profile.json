@@ -5,7 +5,8 @@
     "zh": "科技博客",
     "ru": "Блоги о технологиях",
     "ar": "المدونات التقنية",
-    "fr": "Blog technologique"
+    "fr": "Blog technologique",
+    "vi": "Blog công nghệ"
   },
   "match": "match.md",
   "analysis": "analysis.md",
