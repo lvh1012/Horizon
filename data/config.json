@@ -17,7 +17,7 @@
         "topic_dedup": true
       },
       "tech-blog": {
-        "threshold": 5.0,
+        "threshold": 7.0,
         "topic_dedup": false
       }
     }
@@ -261,7 +261,7 @@
     }
   },
   "webhook": {
-    "enabled": true,
+    "enabled": false,
     "url_env": "HORIZON_WEBHOOK_URL",
     "platform": "teams",
     "delivery": "summary_and_items",
@@ -300,7 +300,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 20,
+    "max_items": 10,
     "profile_order": [
       "tech-news",
       "tech-blog"
