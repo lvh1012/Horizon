@@ -194,7 +194,7 @@ def test_two_tool_blocks_need_only_one_generation_per_language(empty):
             assert "for block `impact` only\n- `tool-2-1`" in user
     for language in ("zh", "en"):
         result = item.processing.artifacts[language]
-        assert [block.id for block in result.blocks] == ["summary", "impact", "background"]
+        assert [block.id for block in result.blocks] == ["summary", "background", "impact"]
         assert [s.id for s in result.sources] == ([] if empty else ["tool-1-1", "tool-2-1"])
 
 
