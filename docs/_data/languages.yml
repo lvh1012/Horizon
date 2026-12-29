@@ -87,7 +87,7 @@
     links:
       - title: Hướng dẫn cấu hình
         url: configuration
-        note: "AI provider, nguồn thông tin, bộ lọc và thay thế environment variable"
+        note: "AI provider, nguồn thông tin, bộ lọc và cách chèn giá trị từ environment variable"
       - title: Source scraper
         url: scrapers
         note: "Cách Horizon thu thập nội dung từ GitHub, Hacker News, RSS và Reddit"

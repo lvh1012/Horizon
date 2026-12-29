@@ -236,7 +236,7 @@ LABELS = {
         "tags": "Tags",
         "tag_separator": ", ",
         "block_title": "**「{title}」**",
-        "selected_items": "Đã chọn {selected} nội dung quan trọng từ {total} mục.",
+        "selected_items": "Đã chọn {selected} mục quan trọng từ {total} mục.",
         "overview_selected": "Đã chọn {selected} mục quan trọng từ {total} mục thu thập được.",
         "overview_details": "Chi tiết sẽ được gửi theo từng mục, bạn chỉ cần đọc chủ đề mình quan tâm.",
         "card_digest_label": "Bản tin",

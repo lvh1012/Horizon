@@ -124,6 +124,13 @@
         "content_extractor": "trafilatura"
       },
       {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "category": "ai-tools",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
         "name": "A Realistic Dreamer",
         "url": "https://arealisticdreamer.com/rss.xml",
         "category": "ai-tools",

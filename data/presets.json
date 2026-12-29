@@ -127,6 +127,13 @@
         },
         {
           "type": "rss",
+          "description": "Hugging Face Blog — open models, libraries and ML engineering",
+          "description_zh": "Hugging Face 博客 — 开源模型、工具库与机器学习工程",
+          "tags": ["ai", "llm", "ml"],
+          "config": { "name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "category": "ai-tools", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
           "description": "A Realistic Dreamer — Vietnamese blog on Claude, MCP and AI agents",
           "description_zh": "A Realistic Dreamer — 越南语博客：Claude、MCP 与 AI 智能体",
           "tags": ["ai", "claude", "vietnamese"],

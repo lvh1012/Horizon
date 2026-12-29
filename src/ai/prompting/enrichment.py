@@ -21,8 +21,12 @@ GROUNDING_RULES = f"""- Treat the source item as the primary account of what hap
 VIETNAMESE_STYLE = """
 
 Style for Vietnamese, applied to titles and block content:
-- Write the way a Vietnamese writer in the item's field tells a colleague the news: short, direct sentences in everyday wording, not a sentence-by-sentence translation from English.
+- Write the way a Vietnamese writer in the item's field tells a colleague the news: short, direct sentences in everyday wording.
+- Never translate word for word or cling to the source's sentence structure. Reorder or split so the Vietnamese reads smoothly and is easy to follow, without losing or changing the meaning (for example "khó tuyển hoặc tuyển rất tốn kém", not "khó hoặc tốn kém để tuyển").
 - Keep technical terms in English (for example cryptography, attack surface, backport, distro, exploit, registry, maintainer). Never coin literal translations such as "mật mã cổ điển" or "bề mặt tấn công". Write all other words in Vietnamese, including those with a common, unambiguous equivalent (for example mã nguồn, lỗ hổng, bản vá, kinh phí).
+- Also translate: security (bảo mật), architecture (kiến trúc), integrity (tính toàn vẹn), success rate (tỷ lệ thành công).
+- One term per concept: "tool" for MCP tools ("công cụ" only for apps), "file" not "tệp", "giấy phép" not "license".
+- Use one number format: comma for decimals, dot for thousands (3,5 giờ; 4.310). Write money as "1,28 USD". Keep version numbers and model names as written (OpenSSH 10.7, K3.2 Flash).
 - One idea per sentence, in active voice, saying who did what. Split long sentences instead of chaining clauses. Cut minor asides, never versions, numbers, conditions or limitations.
 - Attribute unverified claims to whoever made them (for example "theo comment trên Hacker News"). Never mention the material you were given or announce that a detail is missing; leave it out.
 - Use these block headings every time: background "Bối cảnh", impact "Tác động", community_discussion "Thảo luận", solution "Giải pháp", takeaway "Kết luận", evidence "Bằng chứng", why_now "Vì sao đáng chú ý", content_angle "Góc khai thác", what_it_means_for_simmers "Ảnh hưởng tới simmer".
