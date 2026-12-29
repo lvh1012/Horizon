@@ -140,6 +140,24 @@ def test_build_config_hackernews_follows_selection_and_count():
     assert wizard._count_sources(default_config) == 0
 
 
+def test_build_config_keeps_rss_preset_routing():
+    path = Path(__file__).resolve().parents[1] / "data/presets.json"
+    presets = json.loads(path.read_text(encoding="utf-8"))
+    sources = [
+        src for domain in presets["domains"] for src in domain["sources"]
+        if src["type"] == "rss"
+    ]
+
+    feeds = wizard.build_config(
+        AIConfig(provider=AIProvider.OLLAMA, model="llama3.1", api_key_env=""), sources
+    ).sources.rss
+
+    assert [(feed.profile, feed.content_extractor) for feed in feeds] == [
+        (src["config"].get("profile"), src["config"].get("content_extractor"))
+        for src in sources
+    ]
+
+
 def test_wizard_profile_defaults_match_example():
     path = Path(__file__).resolve().parents[1] / "data/config.example.json"
     example = Config.model_validate_json(path.read_text(encoding="utf-8"))

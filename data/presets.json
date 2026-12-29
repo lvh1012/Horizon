@@ -61,6 +61,55 @@
           "description_zh": "AIHOT 日报 — 每日整理模型、产品、行业动态和研究论文",
           "tags": ["ai", "news", "chinese"],
           "config": { "name": "AIHOT 日报", "url": "https://aihot.news/feed/daily.xml", "category": "ai-news" }
+        },
+        {
+          "type": "rss",
+          "description": "AlphaSignal — AI news on models, papers and repos",
+          "description_zh": "AlphaSignal — 模型、论文与开源项目的 AI 资讯",
+          "tags": ["ai", "news"],
+          "config": { "name": "AlphaSignal", "url": "https://alphasignal.ai/feed.xml", "category": "ai-news", "profile": "tech-news" }
+        },
+        {
+          "type": "rss",
+          "description": "AI Engineer (YouTube) — talks on building AI applications",
+          "description_zh": "AI Engineer（YouTube）— AI 应用开发演讲",
+          "tags": ["ai", "llm", "video"],
+          "config": { "name": "AI Engineer (YouTube)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA", "category": "ai-tools", "profile": "tech-news" }
+        },
+        {
+          "type": "rss",
+          "description": "claude.dev Blog — building with Claude",
+          "description_zh": "claude.dev 博客 — 基于 Claude 的开发",
+          "tags": ["ai", "claude", "tools"],
+          "config": { "name": "claude.dev Blog", "url": "https://claude.dev/rss.xml", "category": "ai-tools", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "OpenAI News — product and research announcements",
+          "description_zh": "OpenAI 新闻 — 产品与研究发布",
+          "tags": ["ai", "openai", "news"],
+          "config": { "name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "category": "ai-news", "profile": "tech-news" }
+        },
+        {
+          "type": "rss",
+          "description": "Claude Blog — Claude product announcements",
+          "description_zh": "Claude 博客 — Claude 产品动态",
+          "tags": ["ai", "claude", "news"],
+          "config": { "name": "Claude Blog", "url": "https://claude.com/blog/rss.xml", "category": "ai-news", "profile": "tech-news" }
+        },
+        {
+          "type": "rss",
+          "description": "Gemini Blog — Google Gemini product updates",
+          "description_zh": "Gemini 博客 — Google Gemini 产品动态",
+          "tags": ["ai", "gemini", "news"],
+          "config": { "name": "Gemini Blog", "url": "https://blog.google/products-and-platforms/products/gemini/rss/", "category": "ai-news", "profile": "tech-news" }
+        },
+        {
+          "type": "rss",
+          "description": "Google DeepMind — AI research announcements",
+          "description_zh": "Google DeepMind — AI 研究发布",
+          "tags": ["ai", "research", "news"],
+          "config": { "name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "category": "ai-news", "profile": "tech-news" }
         }
       ]
     },
@@ -97,6 +146,13 @@
           "description_zh": "Linus Torvalds — Linux 之父",
           "tags": ["linux", "kernel"],
           "config": { "username": "torvalds" }
+        },
+        {
+          "type": "rss",
+          "description": "PostgresAI Blog — Postgres performance and operations",
+          "description_zh": "PostgresAI 博客 — Postgres 性能与运维",
+          "tags": ["postgres", "database"],
+          "config": { "name": "PostgresAI Blog", "url": "https://postgres.ai/blog/rss.xml", "category": "databases", "profile": "tech-blog", "content_extractor": "trafilatura" }
         }
       ]
     },
@@ -155,6 +211,13 @@
           "description_zh": "CSS-Tricks — 前端技巧与技术",
           "tags": ["css", "frontend"],
           "config": { "name": "CSS-Tricks", "url": "https://css-tricks.com/feed/", "category": "frontend" }
+        },
+        {
+          "type": "rss",
+          "description": "Vercel Blog — Next.js, frontend and deployment",
+          "description_zh": "Vercel 博客 — Next.js、前端与部署",
+          "tags": ["web", "frontend", "nextjs"],
+          "config": { "name": "Vercel Blog", "url": "https://vercel.com/atom", "category": "web-development", "profile": "tech-blog", "content_extractor": "trafilatura" }
         }
       ]
     },
@@ -191,6 +254,13 @@
           "description_zh": "Zig 语言版本发布",
           "tags": ["zig"],
           "config": { "owner": "ziglang", "repo": "zig" }
+        },
+        {
+          "type": "rss",
+          "description": ".NET Blog — releases and engineering deep dives for C# developers",
+          "description_zh": ".NET 官方博客 — C# 版本发布与技术深度解析",
+          "tags": ["dotnet", "csharp"],
+          "config": { "name": ".NET Blog", "url": "https://devblogs.microsoft.com/dotnet/feed/", "category": "dotnet", "profile": "tech-blog", "content_extractor": "trafilatura" }
         }
       ]
     },
@@ -249,6 +319,27 @@
           "description_zh": "Neovim 编辑器版本发布",
           "tags": ["editor", "neovim"],
           "config": { "owner": "neovim", "repo": "neovim" }
+        },
+        {
+          "type": "rss",
+          "description": "Microsoft for Developers — tools and platform updates",
+          "description_zh": "Microsoft for Developers — 开发工具与平台动态",
+          "tags": ["microsoft", "devtools"],
+          "config": { "name": "Microsoft for Developers", "url": "https://developer.microsoft.com/blog/feed/", "category": "software-engineering", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Martin Fowler — software architecture and design",
+          "description_zh": "Martin Fowler — 软件架构与设计",
+          "tags": ["architecture", "software-engineering"],
+          "config": { "name": "Martin Fowler", "url": "https://martinfowler.com/feed.atom", "category": "software-engineering", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "The Pragmatic Engineer — engineering practices and the tech industry",
+          "description_zh": "The Pragmatic Engineer — 工程实践与科技行业",
+          "tags": ["software-engineering", "career"],
+          "config": { "name": "The Pragmatic Engineer", "url": "https://newsletter.pragmaticengineer.com/feed", "category": "software-engineering", "profile": "tech-blog" }
         }
       ]
     },

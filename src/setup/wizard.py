@@ -311,6 +311,8 @@ def build_config(
                 url=cfg.get("url", ""),
                 enabled=True,
                 category=cfg.get("category", ""),
+                profile=cfg.get("profile"),
+                content_extractor=cfg.get("content_extractor"),
             ))
         elif src_type == "reddit_subreddit":
             reddit_subreddits.append(RedditSubredditConfig(
