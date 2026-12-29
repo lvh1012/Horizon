@@ -110,6 +110,34 @@
           "description_zh": "Google DeepMind — AI 研究发布",
           "tags": ["ai", "research", "news"],
           "config": { "name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "category": "ai-news", "profile": "tech-news" }
+        },
+        {
+          "type": "rss",
+          "description": "Google Research — research announcements",
+          "description_zh": "Google Research — 研究发布",
+          "tags": ["ai", "research", "news"],
+          "config": { "name": "Google Research", "url": "https://research.google/blog/rss/", "category": "ai-news", "profile": "tech-news", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "OpenAI Developers — docs, repos and guides for building with OpenAI",
+          "description_zh": "OpenAI Developers — 基于 OpenAI 开发的文档、代码库与指南",
+          "tags": ["ai", "openai", "tools"],
+          "config": { "name": "OpenAI Developers", "url": "https://developers.openai.com/rss.xml", "category": "ai-tools", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "A Realistic Dreamer — Vietnamese blog on Claude, MCP and AI agents",
+          "description_zh": "A Realistic Dreamer — 越南语博客：Claude、MCP 与 AI 智能体",
+          "tags": ["ai", "claude", "vietnamese"],
+          "config": { "name": "A Realistic Dreamer", "url": "https://arealisticdreamer.com/rss.xml", "category": "ai-tools", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Goon's Solo Playbook — Zuey (Duy Nguyen) on AI agents and building products, in Vietnamese",
+          "description_zh": "Goon's Solo Playbook — Zuey (Duy Nguyen) 的越南语博客：AI 智能体与产品开发",
+          "tags": ["ai", "llm", "vietnamese"],
+          "config": { "name": "Goon's Solo Playbook (Zuey)", "url": "https://goonnguyen.substack.com/feed", "category": "ai-tools", "profile": "tech-blog" }
         }
       ]
     },
@@ -218,6 +246,27 @@
           "description_zh": "Vercel 博客 — Next.js、前端与部署",
           "tags": ["web", "frontend", "nextjs"],
           "config": { "name": "Vercel Blog", "url": "https://vercel.com/atom", "category": "web-development", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "200Lab — Vietnamese programming and AI articles",
+          "description_zh": "200Lab — 越南语编程与 AI 文章",
+          "tags": ["web", "backend", "vietnamese"],
+          "config": { "name": "200Lab Blog", "url": "https://200lab.io/rss.xml", "category": "web-development", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Cloudflare Blog — developer platform posts",
+          "description_zh": "Cloudflare 博客 — 开发者平台文章",
+          "tags": ["web", "backend", "cloudflare"],
+          "config": { "name": "Cloudflare Developers", "url": "https://blog.cloudflare.com/tag/developers/rss/", "category": "web-development", "profile": "tech-blog" }
+        },
+        {
+          "type": "rss",
+          "description": "Figma Blog — product, design and engineering",
+          "description_zh": "Figma 博客 — 产品、设计与工程",
+          "tags": ["frontend", "design"],
+          "config": { "name": "Figma Blog", "url": "https://www.figma.com/blog/feed/atom.xml", "category": "web-development", "profile": "tech-blog", "content_extractor": "trafilatura" }
         }
       ]
     },
@@ -261,6 +310,27 @@
           "description_zh": ".NET 官方博客 — C# 版本发布与技术深度解析",
           "tags": ["dotnet", "csharp"],
           "config": { "name": ".NET Blog", "url": "https://devblogs.microsoft.com/dotnet/feed/", "category": "dotnet", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Milan Jovanović — .NET and software architecture",
+          "description_zh": "Milan Jovanović — .NET 与软件架构",
+          "tags": ["dotnet", "csharp", "architecture"],
+          "config": { "name": "Milan Jovanović", "url": "https://milanjovanovic.tech/rss/feed.xml", "category": "dotnet", "profile": "tech-blog" }
+        },
+        {
+          "type": "rss",
+          "description": "Andrew Lock — .NET Escapades, ASP.NET Core deep dives",
+          "description_zh": "Andrew Lock — .NET Escapades，ASP.NET Core 深度解析",
+          "tags": ["dotnet", "csharp"],
+          "config": { "name": "Andrew Lock", "url": "https://andrewlock.net/rss.xml", "category": "dotnet", "profile": "tech-blog" }
+        },
+        {
+          "type": "rss",
+          "description": "Anton DevTips — practical .NET tips",
+          "description_zh": "Anton DevTips — .NET 实用技巧",
+          "tags": ["dotnet", "csharp"],
+          "config": { "name": "Anton DevTips", "url": "https://antondevtips.com/rss", "category": "dotnet", "profile": "tech-blog", "content_extractor": "trafilatura" }
         }
       ]
     },
@@ -340,6 +410,62 @@
           "description_zh": "The Pragmatic Engineer — 工程实践与科技行业",
           "tags": ["software-engineering", "career"],
           "config": { "name": "The Pragmatic Engineer", "url": "https://newsletter.pragmaticengineer.com/feed", "category": "software-engineering", "profile": "tech-blog" }
+        },
+        {
+          "type": "rss",
+          "description": "Netflix TechBlog — engineering at scale",
+          "description_zh": "Netflix 技术博客 — 大规模工程实践",
+          "tags": ["software-engineering", "architecture"],
+          "config": { "name": "Netflix TechBlog", "url": "https://netflixtechblog.com/feed", "category": "software-engineering", "profile": "tech-blog" }
+        },
+        {
+          "type": "rss",
+          "description": "Shopify Engineering — commerce platform engineering",
+          "description_zh": "Shopify 工程博客 — 电商平台工程",
+          "tags": ["software-engineering"],
+          "config": { "name": "Shopify Engineering", "url": "https://shopify.engineering/blog.atom", "category": "software-engineering", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Spotify Engineering — platform, data and ML",
+          "description_zh": "Spotify 工程博客 — 平台、数据与机器学习",
+          "tags": ["software-engineering"],
+          "config": { "name": "Spotify Engineering", "url": "https://engineering.atspotify.com/feed", "category": "software-engineering", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Engineering at Slack",
+          "description_zh": "Slack 工程博客",
+          "tags": ["software-engineering"],
+          "config": { "name": "Slack Engineering", "url": "https://slack.engineering/feed/", "category": "software-engineering", "profile": "tech-blog" }
+        },
+        {
+          "type": "rss",
+          "description": "Thoughtworks Insights — engineering, architecture and business",
+          "description_zh": "Thoughtworks Insights — 工程、架构与商业",
+          "tags": ["software-engineering", "architecture"],
+          "config": { "name": "Thoughtworks Insights", "url": "https://www.thoughtworks.com/rss/insights.xml", "category": "software-engineering", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Warp Blog — terminal and agentic development",
+          "description_zh": "Warp 博客 — 终端与智能体开发",
+          "tags": ["terminal", "devtools"],
+          "config": { "name": "Warp Blog", "url": "https://www.warp.dev/blog/feed.xml", "category": "software-engineering", "profile": "tech-blog", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Reddit Inc — company and product news",
+          "description_zh": "Reddit 公司 — 公司与产品动态",
+          "tags": ["reddit", "news"],
+          "config": { "name": "Reddit Inc", "url": "https://redditinc.com/news/rss.xml", "category": "tech-news", "profile": "tech-news", "content_extractor": "trafilatura" }
+        },
+        {
+          "type": "rss",
+          "description": "Tuituhoc — Vietnamese blog on software architecture, system design and AI agents",
+          "description_zh": "Tuituhoc — 越南语博客：软件架构、系统设计与 AI 智能体",
+          "tags": ["software-engineering", "architecture", "vietnamese"],
+          "config": { "name": "Tuituhoc", "url": "https://tuituhoc.com/feed/", "category": "software-engineering", "profile": "tech-blog", "content_extractor": "trafilatura" }
         }
       ]
     },
