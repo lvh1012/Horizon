@@ -1043,7 +1043,7 @@ Set `RESEND_API_KEY` in `.env`. Recipients are loaded from `<data-dir>/subscribe
 
 ## Webhook Notification
 
-Webhook notification is optional and disabled unless `webhook.enabled` is `true`. Horizon can call Feishu/Lark, DingTalk, Slack, Discord, or any custom webhook endpoint when the pipeline succeeds or fails.
+Webhook notification is optional and disabled unless `webhook.enabled` is `true`. Horizon can call Feishu/Lark, DingTalk, Slack, Discord, Microsoft Teams, or any custom webhook endpoint when the pipeline succeeds or fails.
 
 ```json
 {
@@ -1069,7 +1069,7 @@ Webhook notification is optional and disabled unless `webhook.enabled` is `true`
 - `delivery`: Controls how messages are sent. Use `summary` for one full message, or `summary_and_items` for one overview message followed by one message per selected item.
   On HTTP 429, Horizon retries a message up to three times, following `Retry-After` (default: 5 seconds). Each language’s batch has a total wait budget of 60 seconds. If the requested delay exceeds the remaining budget or retries run out, Horizon reports the current message as failed and counts unsent messages toward the delivery total. It does not retry network errors or errors in HTTP 200 response bodies.
 - `overview_position`: Controls where the overview is sent in `summary_and_items` mode. Use `first` for the traditional order, or `last` to send item details in reverse and keep the overview as the newest chat message.
-- `platform`: Optional webhook platform hint. Use `generic` by default, or `feishu` / `lark` to enable platform-specific card rendering, or `wecom` for WeCom (企业微信) group robot webhooks. With `generic`, a JSON response with a `code` other than `0` or `200`, a non-zero `errcode`, or `"ok": false` counts as a failed delivery, even when the HTTP status is 200.
+- `platform`: Optional webhook platform hint. Use `generic` by default, or `feishu` / `lark` to enable platform-specific card rendering, `wecom` for WeCom (企业微信) group robot webhooks, or `teams` for [Microsoft Teams](#microsoft-teams). With `generic`, a JSON response with a `code` other than `0` or `200`, a non-zero `errcode`, or `"ok": false` counts as a failed delivery, even when the HTTP status is 200.
 - `layout`: Controls the message layout. Use `markdown` for templated Markdown delivery, or `collapsible` with `platform: "feishu"` / `"lark"` for a single Feishu Card JSON 2.0 message with each item in a collapsed panel.
 - `fallback_layout`: Reserved fallback layout for unsupported platform/layout combinations. The current safe fallback is `markdown`.
 - `languages`: Optional webhook-only language filter. Use `["zh"]` or `["en"]` to send only selected languages; use `null` or omit it to send all configured `ai.languages`.
@@ -1201,6 +1201,43 @@ In DingTalk, create a custom group robot and use a custom keyword such as `Horiz
   }
 }
 ```
+
+### Microsoft Teams
+
+Office 365 connector webhooks are retired; use the **Workflows** app. In the target channel, select **... → Workflows → Send webhook alerts to a channel**, save, and set the generated URL as `HORIZON_WEBHOOK_URL` in `.env`. The URL contains a signature, so treat it as a secret.
+
+With `platform: "teams"`, Horizon turns headings, blockquotes, and code spans in `#{summary}` into text Adaptive Cards can show. Teams limits a card to about 28 KB, so use `summary_and_items`.
+
+```json
+{
+  "webhook": {
+    "enabled": true,
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "platform": "teams",
+    "delivery": "summary_and_items",
+    "request_body": {
+      "type": "message",
+      "attachments": [
+        {
+          "contentType": "application/vnd.microsoft.card.adaptive",
+          "content": {
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "type": "AdaptiveCard",
+            "version": "1.4",
+            "msteams": { "width": "Full" },
+            "body": [
+              { "type": "TextBlock", "text": "#{message_title}", "weight": "Bolder", "size": "Medium", "wrap": true },
+              { "type": "TextBlock", "text": "#{summary}", "wrap": true }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+A success response only means the workflow accepted the request. If no card appears, check the workflow's run history.
 
 ### Feishu / Lark
 

@@ -174,6 +174,13 @@ def _prepare_variables_for_body(
     return prepared
 
 
+def _format_markdown_for_teams(value: str) -> str:
+    """Drop the markers Teams Adaptive Cards would show literally: headings, quotes, code spans."""
+    value = re.sub(r"^#{1,6} (.+)$", r"**\1**", value, flags=re.MULTILINE)
+    value = re.sub(r"^> ", "", value, flags=re.MULTILINE)
+    return re.sub(r"`([^`\n]*)`", r"\1", value)
+
+
 def _isjson(s: str) -> bool:
     """Return True if the string starts with a JSON open brace."""
     s = s.strip()
@@ -346,6 +353,11 @@ class WebhookNotifier:
         if not raw_body and self._is_wecom():
             raw_body = wecom.DEFAULT_MARKDOWN_BODY
         body_variables = _prepare_variables_for_body(raw_body, variables)
+        if self.config.platform == "teams" and "summary" in body_variables:
+            body_variables = {
+                **body_variables,
+                "summary": _format_markdown_for_teams(str(body_variables["summary"])),
+            }
 
         if raw_body:
             if isinstance(raw_body, (dict, list)):

@@ -33,8 +33,11 @@
         return;
       }
 
-      // Source line: pattern like "source · site · date"
-      if (/^(rss|reddit|github|hackernews|hn|telegram|twitter|openbb|ossinsight|gdelt|google_news)\s*·/i.test(text)) {
+      // Source line: "name · date", directly under the item heading. Older posts put it
+      // lower down, starting with the source type.
+      var underHeading = p.previousElementSibling && p.previousElementSibling.tagName === 'H3';
+      if (text.indexOf(' · ') !== -1 &&
+          (underHeading || /^(rss|reddit|github|hackernews|hn|telegram|twitter|openbb|ossinsight|gdelt|google_news)\s*·/i.test(text))) {
         p.classList.add('source-line');
         return;
       }

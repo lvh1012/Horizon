@@ -146,7 +146,7 @@ def test_generate_summary_zh_uses_localized_selection_header_and_numeric_date():
     )
 
     assert "> 从 10 条内容中筛选出 1 条重要资讯。" in result
-    assert "rss · tester · 4月25日 08:00" in result
+    assert "\n\ntester · 4月25日 08:00" in result
     assert "From 10 items" not in result
     assert "Apr 25, 08:00" not in result
 
@@ -239,8 +239,7 @@ def test_arabic_summary_uses_localized_labels_and_artifact():
     assert "## أخبار التقنية\n" in result
     assert "**الخلفية:** وصف الخبر." in result
     assert "「" not in result
-    # The line still starts with the source type, which horizon.js looks for.
-    assert "\nrss · \u2066tester\u2069 · 25/04/2026 08:00 · [النقاش](https://example.com/discussion)" in result
+    assert "\n\u2066tester\u2069 · 25/04/2026 08:00 · [النقاش](https://example.com/discussion)" in result
     assert "<summary>المراجع</summary>" in result
     # Tags, source metadata and English source titles are isolated; Arabic text is left alone.
     assert "**الوسوم**: \u2068`#AI`\u2069، \u2068`#News`\u2069" in result
@@ -256,6 +255,8 @@ def test_arabic_summary_uses_localized_labels_and_artifact():
     ("ar", "الخلفية ", "**الخلفية:**"),
     ("ar", "Why now?", "**\u2066Why now?\u2069**"),
     ("en", "Why now?", "**「Why now?」**"),
+    ("vi", "Tác động", "**Tác động:**"),
+    ("vi", "Vì sao?", "**Vì sao?**"),
 ])
 def test_block_title_punctuation_is_not_doubled(language, title, lead):
     item = _make_item(1)
@@ -298,7 +299,7 @@ def test_left_to_right_digests_get_no_isolation_marks(language):
     assert "\u2066" not in result and "\u2069" not in result
 
 
-@pytest.mark.parametrize("language", ["en", "zh", "ru", "fr", "vi"])
+@pytest.mark.parametrize("language", ["en", "zh", "ru", "fr"])
 def test_block_titles_keep_corner_brackets_outside_arabic(language):
     item = _make_item(1)
     _with_background_block(item, language, "Context", "Body.")
@@ -439,7 +440,7 @@ def test_generate_summary_uses_configured_profile_order():
     assert result.index("## Technology Blog") < result.index("## Financial News")
 
 
-def test_generate_summary_renders_primary_block_before_source_without_heading():
+def test_generate_summary_renders_source_then_primary_block_without_heading():
     item = _make_item(1)
     item.processing.artifacts["en"] = ContentArtifact(
         language="en",
@@ -469,10 +470,10 @@ def test_generate_summary_renders_primary_block_before_source_without_heading():
     )
 
     assert "#### Summary" not in result
-    assert result.index("Primary explanation.") < result.index(
-        "rss · tester · Apr 25, 08:00"
+    assert result.index("tester · Apr 25, 08:00") < result.index(
+        "Primary explanation."
     )
-    assert result.index("rss · tester · Apr 25, 08:00") < result.index(
+    assert result.index("Primary explanation.") < result.index(
         "**「Background」** Supporting context."
     )
 
@@ -512,7 +513,7 @@ def test_generate_summary_renders_non_primary_blog_sections_after_source():
         )
     )
 
-    source_index = result.index("rss · tester · Apr 25, 08:00")
+    source_index = result.index("tester · Apr 25, 08:00")
     context_index = result.index("**「Background」** The original constraints.")
     solution_index = result.index("**「Solution」** The implementation and evidence.")
     takeaway_index = result.index("**「Takeaway」** The durable lesson.")
@@ -669,7 +670,8 @@ def test_generate_summary_escapes_untrusted_text_in_all_output_contexts():
     assert "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;" in result
 
 
-def test_tags_show_literally_inside_their_code_spans():
+def test_tags_show_literally_inside_their_code_spans(monkeypatch):
+    monkeypatch.setattr("src.ai.summarizer.MAX_TAGS", 20)
     summarizer = DailySummarizer()
     item = _make_item(1)
     item.processing.analysis.tags = [
@@ -686,7 +688,8 @@ def test_tags_show_literally_inside_their_code_spans():
     )
 
 
-def test_email_shows_the_same_tags_as_the_markdown():
+def test_email_shows_the_same_tags_as_the_markdown(monkeypatch):
+    monkeypatch.setattr("src.ai.summarizer.MAX_TAGS", 20)
     from src.services.email import _prepare_email_markdown, _render_email_markdown
 
     item = _make_item(1)
@@ -732,7 +735,8 @@ def test_arabic_tags_line_isolates_each_tag_after_its_code_span():
     assert [code.get_text() for code in soup.find_all("code")] == ["#C#", "#الذكاء_الاصطناعي"]
 
 
-def test_tags_carry_no_invisible_controls():
+def test_tags_carry_no_invisible_controls(monkeypatch):
+    monkeypatch.setattr("src.ai.summarizer.MAX_TAGS", 20)
     item = _make_item(1)
     item.processing.analysis.tags = [
         "&#8238;spoof", "a&#8207;b\u2069", "bel\x07l", "F#\n(beta)", "zero\u200bwidth", "&#65279;", "می\u200cشود",
@@ -873,3 +877,67 @@ def test_cleaning_leaves_links_written_in_an_article_alone():
     text = "Write `[text](#item-1)` for a link, or:\n\n```md\n1. [text](#item-2)\n```"
 
     assert clean_app_summary_markdown(text) == text
+
+
+def _make_tiered_item(score: float) -> ContentItem:
+    item = _make_item(1)
+    item.processing.analysis.score = score
+    item.processing.analysis.tags = ["one", "two", "three", "four"]
+    item.processing.artifacts["en"] = ContentArtifact(
+        language="en",
+        title="Important Item 1",
+        blocks=[
+            ContentBlock(id="summary", title="Summary", content="Primary text.", primary=True),
+            ContentBlock(id="impact", title="Impact", content="Upgrade now."),
+            ContentBlock(id="background", title="Background", content="Uses <b> & *stars*."),
+            ContentBlock(id="community_discussion", title="Discussion", content="People disagree."),
+        ],
+        sources=[
+            {"id": "a", "title": "The item itself", "url": str(item.url)},
+            {"id": "b", "title": "Another page", "url": "https://example.com/other"},
+        ],
+    )
+    return item
+
+
+def test_lower_scored_items_fold_background_discussion_and_references():
+    result = _run_async(DailySummarizer().generate_summary([_make_tiered_item(7.9)], "2026-04-25", 1))
+
+    before, folded = result.split('<details markdown="block">')
+    assert "Primary text." in before and "Upgrade now." in before
+    assert "Background" not in before and "People disagree." not in before
+    assert "<summary>More (Background, Discussion, References)</summary>" in folded
+    assert "People disagree." in folded and "https://example.com/other" in folded
+    assert "The item itself" not in result
+    assert "`#three`" in result and "`#four`" not in result
+
+
+@pytest.mark.parametrize("score", [8.0, 9.5])
+def test_higher_scored_items_keep_every_block_open(score):
+    result = _run_async(DailySummarizer().generate_summary([_make_tiered_item(score)], "2026-04-25", 1))
+
+    assert '<details markdown="block">' not in result
+    assert result.index("People disagree.") < result.index("<details><summary>References</summary>")
+
+
+def test_folded_blocks_survive_cleaning_for_email_and_webhooks():
+    result = _run_async(DailySummarizer().generate_summary([_make_tiered_item(7.0)], "2026-04-25", 1))
+
+    cleaned = clean_app_summary_markdown(result)
+
+    assert "<details" not in cleaned and "<ul>" not in cleaned and "More (" not in cleaned
+    assert "People disagree." in cleaned
+    assert "- [Another page](https://example.com/other)" in cleaned
+    # Still escaped exactly as the summarizer wrote it, not a second time.
+    assert "Uses &lt;b&gt; &amp; \\*stars\\*." in cleaned
+
+
+def test_webhook_items_are_never_folded_and_hacker_news_is_named():
+    item = _make_tiered_item(7.0)
+    item.source_type = SourceType.HACKERNEWS
+
+    result = DailySummarizer().generate_webhook_item(item, language="en", index=1, total=1)
+
+    assert '<details markdown="block">' not in result
+    assert "\n\nHacker News · Apr 25, 08:00" in result
+    assert "tester" not in result

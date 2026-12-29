@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 
 _DETAILS_RE = re.compile(
-    r"<details>\s*<summary>(.*?)</summary>\s*(.*?)\s*</details>",
+    r"<details( markdown=\"block\")?>\s*<summary>(.*?)</summary>\s*(.*?)\s*</details>",
     re.IGNORECASE | re.DOTALL,
 )
 _ANCHOR_LINK_RE = re.compile(
@@ -67,8 +67,13 @@ def _convert_details_to_markdown(value: str) -> str:
     """Convert HTML details blocks into plain Markdown sections."""
 
     def _replace(match: re.Match) -> str:
-        title = _escape_markdown_text(_strip_html_tags(match.group(1)) or "References")
-        body = match.group(2)
+        title = _escape_markdown_text(_strip_html_tags(match.group(2)) or "References")
+        body = match.group(3)
+        # Blocks the summarizer folded away are Markdown already: only their list is HTML.
+        prose = ""
+        if match.group(1):
+            prose, _, body = body.partition("<ul>")
+            prose = prose.strip()
         items: list[str] = []
 
         for item in _LI_RE.findall(body):
@@ -87,6 +92,10 @@ def _convert_details_to_markdown(value: str) -> str:
             clean_item = _escape_markdown_text(_strip_html_tags(item))
             if clean_item:
                 items.append(f"- {clean_item}")
+
+        if prose:
+            # Nothing is collapsed any more, so the "show more" title would mislead.
+            return "\n\n".join(filter(None, [prose, "\n".join(items)]))
 
         if not items:
             fallback = _escape_markdown_text(_strip_html_tags(body))

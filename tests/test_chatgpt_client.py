@@ -222,7 +222,7 @@ def test_chatgpt_drives_classification_scoring_enrichment_and_digest(tmp_path, m
         {"score": 8, "reason": "Useful engineering details", "summary": "An architecture article.", "tags": ["systems"]},
         {"title": "A useful architecture", "blocks": [
             {"id": name, "type": "section", "title": name.title(), "content": f"Details about {name}.", "source_refs": []}
-            for name in ("background", "solution", "takeaway")
+            for name in ("summary", "background", "solution", "takeaway")
         ]},
     ])
     requests = []

@@ -194,7 +194,7 @@ def test_two_tool_blocks_need_only_one_generation_per_language(empty):
             assert "for block `impact` only\n- `tool-2-1`" in user
     for language in ("zh", "en"):
         result = item.processing.artifacts[language]
-        assert [block.id for block in result.blocks] == ["summary", "background", "impact"]
+        assert [block.id for block in result.blocks] == ["summary", "impact", "background"]
         assert [s.id for s in result.sources] == ([] if empty else ["tool-1-1", "tool-2-1"])
 
 
@@ -381,6 +381,7 @@ def test_enrichment_repairs_malformed_tool_plan_once():
 def test_enrichment_repairs_invalid_blog_block_once(change, error):
     background = {"id": "background", "type": "section", "title": "Background", "content": "Constraints."}
     others = [
+        {"id": "summary", "title": "Summary", "content": "The main result."},
         {"id": "solution", "title": "Solution", "content": "Implementation."},
         {"id": "takeaway", "title": "Takeaway", "content": "Limited applicability."},
     ]
@@ -393,8 +394,8 @@ def test_enrichment_repairs_invalid_blog_block_once(change, error):
     assert requests[1]["temperature"] == 0
     assert "corrected JSON object" in requests[1]["user"]
     assert error in requests[1]["user"]
-    assert [block.id for block in artifact.blocks] == ["background", "solution", "takeaway"]
-    assert all(not block.primary for block in artifact.blocks)
+    assert [block.id for block in artifact.blocks] == ["summary", "background", "solution", "takeaway"]
+    assert [block.primary for block in artifact.blocks] == [True, False, False, False]
 
 
 def test_failed_reenrichment_removes_stale_target_artifact():

@@ -27,8 +27,8 @@ _ITEM = re.compile(
 )
 _TAG_LABELS = "|".join(re.escape(labels["tags"]) for labels in LABELS.values())
 _TAGS = re.compile(rf"^\*\*(?:{_TAG_LABELS})\*\*[:：]\s*(.*)$", re.MULTILINE)
-# A source name can include a Markdown-escaped underscore, e.g. google\_news.
-_SOURCE_LINE = re.compile(r"^(?:[a-z]|\\?_)+ · ")
+# "name · date HH:MM", optionally followed by the discussion link.
+_SOURCE_LINE = re.compile(r"^[^\n]+ · [^\n]*\d\d:\d\d(?: · \[[^\n]*)?$")
 
 # Search-only normalization. NFKC would also conflate technical terms like X² and X2.
 _FULLWIDTH_ASCII = {code: code - 0xFEE0 for code in range(0xFF01, 0xFF5F)}
@@ -112,10 +112,12 @@ def _read_entries(directory: Path) -> list[HistoryEntry]:
         for index, heading in enumerate(headings):
             end = headings[index + 1].start() if index + 1 < len(headings) else len(markdown)
             body = markdown[heading.end():end].split("\n---", 1)[0].strip()
-            summary = re.split(r"\n\s*\n", body, maxsplit=1)[0]
+            # The source line is above the summary; older digests have it below.
+            paragraphs = [part for part in re.split(r"\n\s*\n", body) if not _SOURCE_LINE.match(part)]
+            summary = paragraphs[0] if paragraphs else ""
             # Only the leading main summary is evidence. Exclude background,
             # previous history callbacks, comments, and reference lists.
-            if summary.startswith(("#", "<", "*")) or _SOURCE_LINE.match(summary):
+            if summary.startswith(("#", "<", "*")):
                 summary = ""
             title, url = _plain_text(heading[1]), html.unescape(heading[2])
             summary = _plain_text(summary)

@@ -199,6 +199,23 @@ class TestRenderParameterized:
 
 
 class TestWebhookMarkdownFormatting:
+    def test_teams_body_drops_markers_adaptive_cards_cannot_render(self, monkeypatch):
+        monkeypatch.setenv(_TEST_URL_ENV, _TEST_URL)
+        notifier = WebhookNotifier(
+            WebhookConfig(
+                enabled=True,
+                url_env=_TEST_URL_ENV,
+                platform="teams",
+                request_body={"text": "#{summary}"},
+            )
+        )
+        variables = {"summary": "# Daily\n\n> 2 items\n\n## [C#](https://a.dev/#x)\n\n`#ai`"}
+
+        _, body, _ = notifier._render_request_components(variables)
+
+        assert json.loads(body)["text"] == "**Daily**\n\n2 items\n\n**[C#](https://a.dev/#x)**\n\n#ai"
+        assert variables["summary"].startswith("# Daily")
+
     def test_details_references_are_flattened_for_webhook(self):
         summary = """## Item
 

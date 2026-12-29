@@ -11,8 +11,13 @@ from .localization import (  # noqa: F401  (LABELS re-exported)
 )
 from .markdown_utils import MARKDOWN_BACKSLASH_RE
 from ..common.links import encode_digest_url, http_link
-from ..models import ContentItem
+from ..models import ContentItem, SourceType
 
+
+# Items scoring below this keep only what a reader acts on in view; the rest is folded away.
+FULL_DETAIL_SCORE = 8.0
+_FOLDABLE_BLOCKS = frozenset({"background", "community_discussion", "solution"})
+MAX_TAGS = 3
 
 _CJK = r"[\u4e00-\u9fff\u3400-\u4dbf]"
 _ASCII = r"[A-Za-z0-9]"
@@ -256,6 +261,7 @@ class DailySummarizer:
                     anchor_id=view_item.anchor_id,
                     title_override=view_item.title,
                     score_override=view_item.score,
+                    fold=True,
                 )
                 for view_item in group.items
             )
@@ -340,6 +346,7 @@ class DailySummarizer:
         anchor_id: Optional[str] = None,
         title_override: Optional[str] = None,
         score_override: float | str | None = None,
+        fold: bool = False,
     ) -> str:
         """Format a single ContentItem into Markdown."""
         artifact = item.processing.artifacts.get(language) if item.processing else None
@@ -370,13 +377,16 @@ class DailySummarizer:
             primary_content = _pangu(primary_content)
 
         # Source line with parts joined by " · ", link appended at end
-        source_type = item.source_type.value
-        source_parts = [_escape_markdown(source_type)]
-        if meta.get("subreddit"):
-            source_parts.append(_markdown_text(f"r/{meta['subreddit']}", language))
-        # Names are isolated one by one: horizon.js finds the source line by its first word.
         name = meta.get("feed_name") or item.author or "unknown"
-        source_parts.append(_markdown_text(name, language))
+        if item.source_type == SourceType.HACKERNEWS:
+            source_parts = ["Hacker News"]
+        elif item.source_type == SourceType.RSS:
+            source_parts = [_markdown_text(name, language)]
+        else:
+            source_parts = [_escape_markdown(item.source_type.value)]
+            if meta.get("subreddit"):
+                source_parts.append(_markdown_text(f"r/{meta['subreddit']}", language))
+            source_parts.append(_markdown_text(name, language))
         if item.published_at:
             source_parts.append(labels["published_at"].format(dt=item.published_at))
         source_line = " \u00b7 ".join(source_parts)  # ·
@@ -392,13 +402,23 @@ class DailySummarizer:
         lines = [
             f'<a id="{anchor_id or f"item-{index}"}"></a>',
             f"{'#' * heading_level} {title_link} \u2b50\ufe0f {score}/10",  # ⭐️
+            "",
+            source_line,
         ]
         if summary.strip():
             lines.extend(["", summary])
         if primary_content.strip():
             lines.extend(["", primary_content])
-        lines.extend(["", source_line])
 
+        # Folding needs a primary block, or nothing would be left to read under the heading.
+        fold = (
+            fold
+            and bool(primary_content.strip())
+            and isinstance(score, (int, float))
+            and score < FULL_DETAIL_SCORE
+        )
+        folded: List[str] = []
+        folded_names: List[str] = []
         if artifact:
             for block in artifact.blocks:
                 if block.primary:
@@ -408,29 +428,40 @@ class DailySummarizer:
                 if language == "zh":
                     block_title = _pangu(block_title)
                     block_content = _pangu(block_content)
-                lines.extend(["", f"{block_lead(block_title, language)} {block_content}"])
-
-        sources = artifact.sources if artifact else []
-        if sources:
-            reference_items = []
-            listed_urls = set()  # separate searches for two blocks can return the same page
-            for source in sources:
-                reference_title = isolate_ltr(html.escape(_xml_text(source.title), quote=True), language)
-                reference_url = _safe_url(source.url)
-                if reference_url in listed_urls:
-                    continue
-                if reference_url:
-                    listed_urls.add(reference_url)
-                    reference_items.append(f'<li><a href="{reference_url}">{reference_title}</a></li>\n')
+                paragraph = ["", f"{block_lead(block_title, language)} {block_content}"]
+                if fold and block.id in _FOLDABLE_BLOCKS:
+                    folded.extend(paragraph)
+                    folded_names.append(_code_span(block.title))
                 else:
-                    reference_items.append(f"<li>{reference_title}</li>\n")
-            items_html = "".join(reference_items)
-            lines += [
-                "",
-                f'<details><summary>{labels["references"]}</summary>\n<ul>\n{items_html}\n</ul>\n</details>',
-            ]
+                    lines.extend(paragraph)
 
-        tags = [tag for tag in map(_code_span, analysis.tags) if tag] if analysis else []
+        reference_items = []
+        # The heading already links the item, and separate searches can return the same page.
+        listed_urls = {url} if url else set()
+        for source in artifact.sources if artifact else []:
+            reference_title = isolate_ltr(html.escape(_xml_text(source.title), quote=True), language)
+            reference_url = _safe_url(source.url)
+            if reference_url in listed_urls:
+                continue
+            if reference_url:
+                listed_urls.add(reference_url)
+                reference_items.append(f'<li><a href="{reference_url}">{reference_title}</a></li>\n')
+            else:
+                reference_items.append(f"<li>{reference_title}</li>\n")
+        references = f"<ul>\n{''.join(reference_items)}</ul>" if reference_items else ""
+
+        if folded:
+            if references:
+                folded.extend(["", f"**{labels['references']}**", "", references])
+                folded_names.append(labels["references"])
+            names = labels["tag_separator"].join(name for name in folded_names if name)
+            fold_title = html.escape(f"{labels['more']} ({names})", quote=False)
+            # markdown="block" makes kramdown parse the Markdown inside, as other renderers do anyway.
+            lines += ["", '<details markdown="block">', f"<summary>{fold_title}</summary>", *folded, "", "</details>"]
+        elif references:
+            lines += ["", f'<details><summary>{labels["references"]}</summary>\n{references}\n</details>']
+
+        tags = [tag for tag in map(_code_span, analysis.tags) if tag][:MAX_TAGS] if analysis else []
         if tags:
             tags_str = labels["tag_separator"].join([isolate(f"`#{tag}`", language) for tag in tags])
             lines.append("")

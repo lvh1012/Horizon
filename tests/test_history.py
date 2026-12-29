@@ -67,6 +67,19 @@ def test_search_reads_current_renderer_and_does_not_index_background(tmp_path):
     assert search(tool, "Zephyr") == []
 
 
+def test_history_reads_digests_with_the_source_line_below_the_summary(tmp_path):
+    (tmp_path / "horizon-2026-04-01-en.md").write_text(
+        "### [Atlas preview](https://example.com/atlas) ⭐️ 8.0/10\n\n"
+        "Atlas adds batch inference.\n\n"
+        "rss · google\\_news · Apr 1, 00:00\n\n---\n",
+        encoding="utf-8",
+    )
+
+    results = search(HistorySearchTool(tmp_path), "Atlas batch inference")
+
+    assert "Archived summary: Atlas adds batch inference." in results[0]["text"]
+
+
 def test_history_skips_google_news_source_line_without_summary(tmp_path):
     item = ContentItem(
         id="google_news:article:atlas",

@@ -127,6 +127,10 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--hz-text-muted);
 }
 
+.main-content details > p {
+  padding-inline: 0.8em;
+}
+
 .main-content details > ul {
   padding-block: 0.4em;
   padding-inline: 2em 0.8em;

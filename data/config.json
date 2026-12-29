@@ -260,6 +260,42 @@
       "fetch_comments": 5
     }
   },
+  "webhook": {
+    "enabled": true,
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "platform": "teams",
+    "delivery": "summary_and_items",
+    "request_body": {
+      "type": "message",
+      "attachments": [
+        {
+          "contentType": "application/vnd.microsoft.card.adaptive",
+          "content": {
+            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+            "type": "AdaptiveCard",
+            "version": "1.4",
+            "msteams": {
+              "width": "Full"
+            },
+            "body": [
+              {
+                "type": "TextBlock",
+                "text": "#{message_title}",
+                "weight": "Bolder",
+                "size": "Medium",
+                "wrap": true
+              },
+              {
+                "type": "TextBlock",
+                "text": "#{summary}",
+                "wrap": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
   "collection": {
     "time_window_hours": 24
   },
